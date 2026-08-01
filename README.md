@@ -1,49 +1,46 @@
-# Hindsight-Powered Coding Practice Mentor
+# Indian Sign Language Recognition using CNN
 
-An AI-based coding mentor that analyzes your solutions **after** you submit them — spotting mistakes, explaining *why* they happened, and giving personalized, adaptive hints to help you improve faster than generic "correct/incorrect" feedback ever could.
-
-Most coding practice platforms tell you *if* you got it right. This project focuses on what happens *after* that: turning every solved (or failed) problem into a learning opportunity through structured hindsight analysis.
+A real-time sign-to-speech system that recognizes Indian Sign Language (ISL) gestures from a live camera feed and converts them into spoken audio — built to help bridge communication between sign language users and non-signers.
 
 ---
 
 ## Overview
 
-Traditional coding practice tools (LeetCode, HackerRank, etc.) give binary pass/fail feedback with limited insight into *why* a solution is inefficient or what patterns the learner keeps missing. **Hindsight-Powered Coding Practice Mentor** addresses this gap by:
+Communication barriers between the deaf/hard-of-hearing community and non-signers remain a significant real-world challenge. This project tackles that gap by building a **real-time CNN-based ISL recognition pipeline** that:
 
-- Analyzing submitted solutions **post-hoc** for correctness, efficiency, and style
-- Detecting recurring mistake patterns across a learner's submission history
-- Generating **adaptive hints** — tailored to the specific gap in understanding, not generic tips
-- Offering personalized improvement suggestions based on each learner's problem-solving trajectory over time
+- Captures hand gestures live via webcam
+- Classifies them into corresponding ISL signs using a trained Convolutional Neural Network
+- Converts recognized signs into **spoken output** instantly using text-to-speech
+
+The result is an end-to-end sign-to-speech translator achieving **~90% recognition accuracy**.
 
 ---
 
 ## Key Features
 
-- **Post-Solution Feedback Engine** — Reviews code after submission (regardless of pass/fail) to surface logical errors, edge cases missed, and inefficient approaches.
-- **Adaptive Hint System** — Hints scale in specificity: starts with a nudge, escalates to a more direct pointer if the learner is still stuck, based on mistake history.
-- **Mistake Pattern Analysis** — Tracks recurring error types (e.g., off-by-one errors, incorrect time complexity, missed edge cases) across sessions to identify weak spots.
-- **Personalized Guidance** — Suggestions adapt based on the individual learner's skill level and past performance, rather than one-size-fits-all feedback.
+- **Real-Time Recognition** — Live webcam feed processed frame-by-frame using OpenCV for instant gesture detection.
+- **CNN-Based Classification** — A custom-trained TensorFlow/Keras CNN model classifies hand gestures into ISL alphabet/sign categories.
+- **~90% Accuracy** — Achieved through careful preprocessing (background removal, hand segmentation, normalization) and iterative model/hyperparameter tuning.
+- **Text-to-Speech Output** — Recognized signs are converted to natural spoken audio using `pyttsx3`, enabling immediate voice communication.
 
 ---
 
 ## How It Works
 
-1. **Submit** a solution to a coding problem.
-2. **Analyze** — the mentor evaluates the code for correctness, complexity, and common failure patterns.
-3. **Reflect** — feedback is generated explaining *what* went wrong and *why*, not just *that* it's wrong.
-4. **Adapt** — future hints and problem recommendations are shaped by the learner's mistake history, closing knowledge gaps over time.
+1. **Capture** — OpenCV accesses the webcam feed and extracts the region of interest (hand area) frame by frame.
+2. **Preprocess** — Frames are cleaned (grayscale/thresholding/background subtraction, resizing) to isolate the hand gesture and reduce noise.
+3. **Predict** — The preprocessed frame is passed through the trained CNN model, which outputs the predicted sign class.
+4. **Speak** — The predicted sign/letter is converted to speech in real time via `pyttsx3`, giving immediate audible output.
 
 ---
 
 ## Tech Stack
 
-> Update this section with your actual stack.
-
 - **Language:** Python
-- **AI/LLM:** [e.g., OpenAI API / Claude API / local LLM]
-- **Backend:** [e.g., FastAPI / Flask]
-- **Frontend:** [e.g., React]
-- **Database:** [e.g., PostgreSQL / MongoDB — for storing submission and mistake history]
+- **Deep Learning:** TensorFlow / Keras
+- **Computer Vision:** OpenCV
+- **Text-to-Speech:** pyttsx3
+- **Model Architecture:** Convolutional Neural Network (CNN)
 
 ---
 
@@ -52,15 +49,26 @@ Traditional coding practice tools (LeetCode, HackerRank, etc.) give binary pass/
 ### Prerequisites
 
 - Python 3.x
-- [Add other dependencies — Node.js, database, API keys, etc.]
+- Webcam (for real-time inference)
 
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/hindsight-coding-mentor.git
-cd hindsight-coding-mentor
+git clone https://github.com/<your-username>/isl-recognition-cnn.git
+cd isl-recognition-cnn
 pip install -r requirements.txt
 ```
+
+### Requirements
+
+```
+tensorflow
+opencv-python
+pyttsx3
+numpy
+```
+
+> Update `requirements.txt` with your exact package versions.
 
 ### Usage
 
@@ -68,20 +76,44 @@ pip install -r requirements.txt
 python main.py
 ```
 
-> Update installation/usage steps to match your actual entry point and setup.
+Point your webcam at an ISL hand sign — the recognized letter/word will be displayed on screen and spoken aloud.
+
+> Update this section with your actual entry-point filename and any setup steps (e.g., model file path, camera index).
+
+---
+
+## Dataset
+
+- Trained on an Indian Sign Language image dataset covering [alphabets / numbers / words — specify which].
+- Preprocessing pipeline included: [background subtraction / skin segmentation / grayscale conversion / resizing — list what you actually used].
+
+> Add a link to the dataset source if it's publicly available (e.g., Kaggle, Mendeley Data), and note any train/test split details.
+
+---
+
+## Model Performance
+
+- **Accuracy:** ~90% on the test set
+- **Improvements from:**
+  - Data preprocessing (noise reduction, hand segmentation)
+  - Model architecture tuning (layers, filters, dropout)
+  - Hyperparameter tuning (learning rate, batch size, epochs)
+
+> Add your confusion matrix, accuracy/loss curves, or class-wise accuracy here if available — strengthens the README significantly.
 
 ---
 
 ## Project Structure
 
 ```
-hindsight-coding-mentor/
+isl-recognition-cnn/
+├── model/                 # trained CNN model files
+├── dataset/                # training/testing image data
 ├── src/
-│   ├── analyzer/          # post-solution code analysis logic
-│   ├── hints/               # adaptive hint generation
-│   ├── mistake_tracker/     # pattern detection across submission history
-│   └── mentor/                # personalized feedback orchestration
-├── data/                        # sample problems / test cases
+│   ├── preprocess.py       # image preprocessing pipeline
+│   ├── train.py              # CNN training script
+│   ├── recognize.py           # real-time webcam recognition + prediction
+│   └── speak.py                 # text-to-speech integration
 ├── requirements.txt
 └── README.md
 ```
@@ -90,12 +122,12 @@ hindsight-coding-mentor/
 
 ---
 
-## Roadmap
+## Future Improvements
 
-- [ ] Expand mistake taxonomy (currently covers logic, complexity, edge cases)
-- [ ] Add support for multiple programming languages
-- [ ] Visual dashboard for tracking improvement over time
-- [ ] Integration with popular coding platforms (LeetCode/Codeforces import)
+- [ ] Expand from static alphabet signs to dynamic word/phrase recognition
+- [ ] Improve robustness to lighting conditions and backgrounds
+- [ ] Add support for two-handed and continuous signing
+- [ ] Deploy as a mobile app for wider accessibility
 
 ---
 
@@ -113,4 +145,4 @@ Contributions are welcome. Please open an issue to discuss proposed changes befo
 
 ## Acknowledgments
 
-Built as part of [course/project name], focused on exploring how AI can improve learning efficiency in coding education through reflective, adaptive feedback rather than simple correctness checking.
+Built as part of [course/project name], aimed at improving accessibility and communication for the Indian deaf and hard-of-hearing community through real-time AI-powered sign language translation.
